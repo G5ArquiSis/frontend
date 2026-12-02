@@ -1,0 +1,136 @@
+/* Feed en vivo (src/pages/LiveFeed.jsx). Usa las variables de index.css; todo va con prefijo
+   feed- para no chocar con las demás páginas. */
+
+.live-feed .page-header > div:first-child {
+  max-width: 720px;
+}
+
+.feed-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.feed-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.feed-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.feed-toggle-on {
+  border-color: var(--accent);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.feed-search {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.feed-search input {
+  width: 260px;
+}
+
+.feed-paused {
+  width: 100%;
+  border-color: var(--warning-text);
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  font-weight: 600;
+  text-align: left;
+}
+
+.feed-table td {
+  vertical-align: top;
+}
+
+.feed-row {
+  cursor: pointer;
+}
+
+.feed-row:hover td,
+.feed-row-open td {
+  background: var(--surface-muted);
+}
+
+.feed-time {
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.feed-source {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.feed-badges,
+.feed-correlation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.data-table .feed-chip-link {
+  min-height: 0;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 11px;
+  white-space: nowrap;
+  word-break: normal;
+}
+
+.feed-detail td {
+  background: var(--surface-muted);
+}
+
+.feed-detail pre {
+  margin: 0;
+  max-height: 320px;
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.feed-footnote {
+  font-size: 12px;
+}
+
+.feed-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .feed-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feed-search input {
+    width: 100%;
+  }
+}

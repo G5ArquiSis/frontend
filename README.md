@@ -51,10 +51,23 @@ export default MarketBook
 - `useApi()` agrega el token de Auth0 y la URL base. Tiene `get`, `post`, `put`, `patch` y
   `delete`. Un error HTTP lanza un `ApiError` con `status` y `body`; por ejemplo, el `reason`
   de un 409 viene en `body.detail.reason`.
-- `order` fija la posición en la barra: Historial 10, Conectividad 20, Negociaciones 30,
-  Mensajes 40.
+- `order` fija la posición en la barra: Historial 10, En vivo 15, Conectividad 20,
+  Negociaciones 30, Mensajes 40.
 - Una ruta nueva del backend debe estar protegida en Nginx antes de usarla (ver
   `backend/docs/infraestructura.md` § Operación).
+
+## Feed en vivo (RF01 de la E3)
+
+La página **En vivo** (`src/pages/LiveFeed.jsx`) muestra por Server-Sent Events lo que pasa en
+el nodo, sin polling. La conexión vive en `src/liveFeed.js`. Pide un ticket a `POST /feed/ticket`
+con el token de Auth0 y abre un `EventSource` en la `streamUrl` que devuelve el backend, que en
+producción es `https://melchort.me/feed/stream` y no pasa por API Gateway. Ante un corte cierra el
+`EventSource`, espera y pide otro ticket, mandando el último `id` recibido en `lastEventId`, así
+que no se pierden ni se repiten eventos. El contrato está en `backend/docs/feed-tiempo-real.md`.
+
+Con `npm run dev` contra la API de producción funciona tal cual, porque Nginx acepta el origen
+`http://localhost:5173` en esa ruta. Contra un backend local hace falta el proxy de Vite para
+`/feed`, igual que para el resto de la API.
 
 ## Documentación
 
